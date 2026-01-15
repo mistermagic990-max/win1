@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка...</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Контейнер с видео-загрузчиком -->
+    <div id="loader-container" class="loader-container">
+        <video class="loading-video" autoplay muted loop playsinline>
+            <source src="video/loading.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+        </video>
+    </div>
+
+    <!-- Модальное окно с бонусом (изначально скрыто) -->
+    <div id="bonus-modal-container" class="bonus-modal-container" style="display: none;">
+        <div class="bonus-card">
+            <!-- Контейнер для изображения баннера -->
+            <div class="banner-image-container">
+                <img src="img/bonus-banner.jpg" alt="Бонусный баннер">
+            </div>
+            <!-- Текст и кнопка -->
+            <h2>Вам доступен бонус!</h2>
+            <button id="continue-btn" class="login-btn">Продолжить</button>
+        </div>
+    </div>
+
+    <script>
+        // Ждем 4 секунды (или сколько вам нужно)
+        setTimeout(() => {
+            // Скрываем блок с видео
+            document.getElementById('loader-container').style.display = 'none';
+            // Показываем модальное окно с бонусом
+            document.getElementById('bonus-modal-container').style.display = 'flex';
+        }, 4000); // 4000 миллисекунд = 4 секунды
+
+        // Добавляем обработчик клика на кнопку "Продолжить"
+        document.getElementById('continue-btn').addEventListener('click', () => {
+            // Переходим на страницу входа
+            window.location.href = 'login.html';
+        });
+    </script>
+
+</body>
+</html>

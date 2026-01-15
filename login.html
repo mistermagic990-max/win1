@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <div class="card-header">
+            <h1>Вход</h1>
+            <a href="#" class="close-btn">&times;</a>
+        </div>
+
+        <div class="tabs">
+            <button id="tab-phone" class="tab-btn"><i class="fa-solid fa-phone"></i> Телефон</button>
+            <button id="tab-email" class="tab-btn active"><i class="fa-solid fa-envelope"></i> Почта</button>
+        </div>
+
+        <form onsubmit="window.location.href='https://1wnqlc.com/?rc=cGFydG5lcl9rZXk9am52OQ'; return false;">
+            <div class="input-group">
+                <i id="input-icon" class="fa-solid fa-envelope icon"></i>
+                <input id="login-input" type="email" placeholder="Email">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock icon"></i>
+                <input type="password" placeholder="Пароль">
+            </div>
+
+            <a href="#" class="forgot-password">Забыли пароль?</a>
+            <button type="submit" class="login-btn">Войти</button>
+        </form>
+
+        <div class="social-login">
+            <div class="social-icons">
+                <a href="#" class="social-icon"><img src="img/google.svg" alt="Google"></a>
+                <a href="#" class="social-icon"><img src="img/vk.svg" alt="VK"></a>
+                <a href="#" class="social-icon"><img src="img/telegram.svg" alt="Telegram"></a>
+                <a href="#" class="social-icon"><img src="img/mailru.svg" alt="Mail.ru"></a>
+                <a href="#" class="social-icon"><img src="img/yandex.svg" alt="Yandex"></a>
+                <a href="#" class="social-icon"><img src="img/ok.svg" alt="Odnoklassniki"></a>
+                <a href="#" class="social-icon"><img src="img/steam.svg" alt="Steam"></a>
+            </div>
+        </div>
+
+        <div class="register-link">
+            <p>Нет аккаунта? <a href="#">Зарегистрироваться</a></p>
+        </div>
+    </div>
+
+    <script>
+        const tabPhone = document.getElementById('tab-phone');
+        const tabEmail = document.getElementById('tab-email');
+        const loginInput = document.getElementById('login-input');
+        const inputIcon = document.getElementById('input-icon');
+
+        tabPhone.addEventListener('click', () => {
+            tabPhone.classList.add('active');
+            tabEmail.classList.remove('active');
+            loginInput.type = 'tel';
+            loginInput.placeholder = 'Телефон';
+            loginInput.value = '';
+            inputIcon.className = 'fa-solid fa-phone icon';
+        });
+
+        tabEmail.addEventListener('click', () => {
+            tabEmail.classList.add('active');
+            tabPhone.classList.remove('active');
+            loginInput.type = 'email';
+            loginInput.placeholder = 'Email';
+            loginInput.value = '';
+            inputIcon.className = 'fa-solid fa-envelope icon';
+        });
+    </script>
+</body>
+</html>
